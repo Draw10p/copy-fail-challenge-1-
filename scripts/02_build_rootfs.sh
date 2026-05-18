@@ -119,6 +119,10 @@ INITEOF
 
 chmod +x "$INITRAMFS_DIR/init"
 
+echo -e "${CYAN}[Extra] Inyectando script Python al rootfs...${NC}"
+cp "$WORKSPACE_ROOT/copy_fail_exp.py" "$INITRAMFS_DIR/home/student/"
+chown 1001:1001 "$INITRAMFS_DIR/home/student/copy_fail_exp.py"
+
 echo -e "${CYAN}[6/6] Empaquetando initramfs...${NC}"
 cd "$INITRAMFS_DIR"
 find . | cpio -o -H newc | gzip > "$BUILD_DIR/initramfs.cpio.gz"
